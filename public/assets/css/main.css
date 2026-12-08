@@ -1,0 +1,1137 @@
+﻿/* ==========================================================================
+   TechWizi — Base Styles & Design Tokens
+   TASK-001 · Foundation
+   Tokens align with docs/requirements.md v1.2
+   (Primary: Orange · Headings: Poppins · Body: Inter)
+   ========================================================================== */
+
+:root {
+  /* ---- Brand ---- */
+  --color-primary: #f97316; /* brand orange */
+  --color-primary-dark: #ea580c; /* hover / dark surfaces */
+  --color-primary-darker: #c2410c; /* accessible text-on-light hover */
+  --color-primary-light: #ffedd5; /* tinted backgrounds / badges */
+
+  /* ---- Neutrals ---- */
+  --color-ink: #0f172a; /* body text & headings */
+  --color-slate: #334155; /* secondary text */
+  --color-muted: #64748b; /* muted / captions */
+  --color-border: #e2e8f0; /* borders / dividers */
+  --color-cloud: #f8fafc; /* alt section bg */
+  --color-surface: #ffffff; /* cards / nav */
+  --color-bg: #f8fafc; /* page background */
+
+  /* ---- Semantic ---- */
+  --color-success: #16a34a;
+  --color-error: #dc2626;
+  --color-warning: #d97706;
+  --color-info: #0891b2;
+
+  /* ---- Typography ---- */
+  --font-heading: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* ---- Radius / shadow ---- */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  /* Inherit so headings stay visible on inverted (dark/gradient) sections */
+  color: inherit;
+}
+
+/* ---------- Accessibility ---------- */
+:focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+/* Skip link (visible on focus) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--color-primary-darker);
+  color: #ffffff;
+  padding: 0.75rem 1rem;
+  border-radius: 0 0 var(--radius-md) 0;
+}
+.skip-link:focus {
+  left: 0;
+}
+
+/* Respect reduced motion (REQ-078) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Shared navigation links (TASK-002) ---------- */
+.nav-link {
+  position: relative;
+  color: var(--color-slate);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.nav-link:hover {
+  color: var(--color-primary-darker);
+}
+.nav-link[aria-current='page'] {
+  color: var(--color-primary-darker);
+  font-weight: 600;
+}
+.nav-link[aria-current='page']::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.4rem;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+.footer-link {
+  color: #cbd5e1; /* slate-300 */
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.footer-link:hover {
+  color: #ffffff;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem; /* 44px touch target */
+  width: 2.75rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.footer-social:hover {
+  background: var(--color-primary);
+  color: var(--color-ink);
+}
+
+/* ---------- Desktop dropdowns (TASK-003) ---------- */
+.nav-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem;
+  color: var(--color-slate);
+  background: none;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+.nav-caret:hover {
+  color: var(--color-primary-darker);
+}
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 16rem;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  z-index: 50;
+}
+.dropdown-menu[hidden] {
+  display: none;
+}
+.dropdown-link {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-slate);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dropdown-link:hover,
+.dropdown-link:focus-visible {
+  background: var(--color-cloud);
+  color: var(--color-ink);
+}
+
+/* ---------- Mobile header (TASK-030) — centred logo + call action ----------
+   REQ-118: the logo is optically centred at < lg; REQ-131: right-side tel: action.
+   The hamburger / side drawer styles were removed with the drawer (REQ-119). */
+.header-bar {
+  position: relative;
+}
+.mobile-call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-decoration: none;
+}
+.mobile-call:hover,
+.mobile-call:focus-visible {
+  background: var(--color-cloud);
+  color: var(--color-primary-darker);
+}
+@media (max-width: 1023.98px) {
+  /* Absolute centring keeps the logo optically centred regardless of the
+     call action's width on the right (REQ-118 / EC-17). */
+  .header-bar .header-brand {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* ---------- Mobile bottom navigation (TASK-003) ---------- */
+.bottom-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -1px 6px rgba(15, 23, 42, 0.06);
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+.bottom-nav-list {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bottom-nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 3.5rem;
+  padding: 0.4rem 0.25rem;
+  font-size: 0.7rem;
+  color: var(--color-muted);
+  text-decoration: none;
+}
+.bottom-nav-link[aria-current='page'] {
+  color: var(--color-primary-darker);
+  font-weight: 600;
+}
+.bottom-nav-link svg {
+  width: 22px;
+  height: 22px;
+}
+@media (max-width: 1023.98px) {
+  body {
+    padding-bottom: 4rem;
+  }
+}
+
+/* ---------- Bottom-sheet submenus (TASK-031) ----------
+   REQ-120/121: bottom-nav items with children open a sheet that slides up from the
+   bottom edge, above the bottom navigation. REQ-127 layering:
+   header z-40 < sheet z-45 < bottom nav z-50 (chat panel will sit above at z-70).
+   The nav stays above the backdrop so another submenu can be chosen while open. */
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+}
+.sheet[hidden] {
+  display: none;
+}
+.sheet-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+}
+.sheet-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  max-height: 70vh;
+  background: var(--color-surface);
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.18);
+  animation: sheet-in 220ms ease-out;
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem 0.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.sheet-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.sheet-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 2.75rem;
+  width: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.sheet-close:hover,
+.sheet-close:focus-visible {
+  background: var(--color-cloud);
+  color: var(--color-primary-darker);
+}
+.sheet-list {
+  margin: 0;
+  padding: 0.5rem 0 1rem;
+  list-style: none;
+  overflow-y: auto;
+}
+.sheet-link {
+  display: flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0.75rem 1.25rem;
+  color: var(--color-ink);
+  font-weight: 500;
+  text-decoration: none;
+}
+.sheet-link:hover,
+.sheet-link:focus-visible {
+  background: var(--color-cloud);
+  color: var(--color-primary-darker);
+}
+.sheet-link[aria-current='page'] {
+  color: var(--color-primary-darker);
+  font-weight: 600;
+}
+body.sheet-open {
+  overflow: hidden;
+}
+
+/* ---------- Floating chat widget (TASK-033 / MOD-011) ----------
+   REQ-123: circular launcher, bottom-right, offset above the bottom nav and the
+   safe-area inset. REQ-124: full-height bottom sheet at < lg, anchored card at >= lg.
+   REQ-127 layering: header 40 < sheet 45 < bottom nav 50 < launcher 55
+   < chat backdrop 65 < chat panel 70. */
+.chat-launcher {
+  position: fixed;
+  right: 1rem;
+  bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  z-index: 55;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-primary);
+  color: var(--color-ink);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+  cursor: pointer;
+}
+.chat-launcher:hover,
+.chat-launcher:focus-visible {
+  background: var(--color-primary-dark);
+}
+.chat-widget[hidden] {
+  display: none;
+}
+.chat-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(15, 23, 42, 0.55);
+}
+.chat-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  animation: chat-in 220ms ease-out;
+}
+@keyframes chat-in {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: none;
+  }
+}
+.chat-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+/* Initials avatar - no stock photograph implies a real agent (AS-15). */
+.chat-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 2.5rem;
+  width: 2.5rem;
+  border-radius: 9999px;
+  background: var(--color-primary-light);
+  color: var(--color-primary-darker);
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 700;
+}
+.chat-head-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.chat-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+/* Persistent, non-collapsible demo label (REQ-126/134) - always visible. */
+.chat-demo-label {
+  margin: 0.1rem 0 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-primary-darker);
+}
+.chat-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 2.75rem;
+  width: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.chat-close:hover,
+.chat-close:focus-visible {
+  background: var(--color-cloud);
+  color: var(--color-primary-darker);
+}
+/* Single scroll container (REQ-137): the thread scrolls, the header/strip/composer do not. */
+.chat-thread {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+  background: var(--color-cloud);
+}
+.chat-thread:focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: -3px;
+}
+/* Asymmetric messenger bubbles (TASK-038 / REQ-132, REQ-137) */
+.chat-row {
+  display: flex;
+  margin-bottom: 0.6rem;
+}
+.chat-row:last-child {
+  margin-bottom: 0;
+}
+.chat-row--team {
+  justify-content: flex-start;
+}
+.chat-row--visitor {
+  justify-content: flex-end;
+}
+.chat-bubble {
+  max-width: 85%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+.chat-bubble--team {
+  border-color: var(--color-border);
+  border-bottom-left-radius: 0.25rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.chat-bubble--visitor {
+  border-bottom-right-radius: 0.25rem;
+  background: var(--color-primary-light);
+  color: var(--color-ink);
+}
+.chat-bubble-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.chat-bubble-meta {
+  margin: 0.25rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--color-slate);
+}
+
+/* Contact strip (TASK-039 / REQ-136): compact row of 44px targets. */
+.chat-strip {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.75rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.chat-strip-row {
+  display: flex;
+  gap: 0.4rem;
+}
+.chat-strip-link {
+  display: inline-flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.chat-strip-link:hover,
+.chat-strip-link:focus-visible {
+  background: var(--color-surface);
+  color: var(--color-primary-darker);
+}
+.chat-strip-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--color-slate);
+}
+
+/* UI-only composer (TASK-040 / REQ-135, ADR-002) */
+.chat-composer {
+  flex: 0 0 auto;
+  padding: 0.6rem 0.75rem;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding-bottom: calc(0.6rem + env(safe-area-inset-bottom, 0px));
+}
+.chat-composer-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.chat-field {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background: var(--color-cloud);
+  color: var(--color-slate);
+  font-size: 0.85rem;
+}
+.chat-field:disabled {
+  opacity: 1;
+  cursor: not-allowed;
+}
+.chat-send {
+  flex: 0 0 auto;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background: var(--color-cloud);
+  color: var(--color-slate);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: not-allowed;
+}
+.chat-send-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.4;
+  color: var(--color-slate);
+}
+
+/* ---------- Chat attach control (TASK-036 / REQ-133, moved into the composer in v1.6) ---------- */
+.chat-attach-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chat-attach-btn:hover {
+  background: var(--color-surface);
+  color: var(--color-primary-darker);
+}
+.chat-composer-bar:focus-within .chat-attach-btn {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+.chat-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.chat-attach-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.2rem 0.2rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  font-size: 0.85rem;
+}
+.chat-attach-chip[hidden] {
+  display: none;
+}
+.chat-attach-name {
+  overflow-wrap: anywhere;
+}
+/* 44x44px target (REQ-073 / BUG-011): the visible circle stays compact because
+   the glyph is small, but the interactive box meets the project-wide minimum. */
+.chat-attach-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 2.75rem;
+  width: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 9999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.chat-attach-clear:hover,
+.chat-attach-clear:focus-visible {
+  background: var(--color-surface);
+  color: var(--color-primary-darker);
+}
+.chat-attach-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--color-slate);
+}
+body.chat-open {
+  overflow: hidden;
+}
+@media (min-width: 1024px) {
+  .chat-launcher {
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .chat-panel {
+    left: auto;
+    right: 1.5rem;
+    top: auto;
+    bottom: 1.5rem;
+    width: 24rem;
+    height: 32rem;
+    max-height: calc(100vh - 3rem);
+    border-radius: 1rem;
+    box-shadow: -8px 8px 24px rgba(15, 23, 42, 0.18);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-panel {
+    animation: none;
+  }
+}
+
+/* Expandable bottom-nav items no longer show a chevron (client request
+   2026-12-07; requirements v1.5 amends REQ-120). Expandability is still
+   exposed to assistive tech via aria-haspopup="dialog" + aria-expanded. */
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet-panel {
+    animation: none;
+  }
+}
+
+/* Screen-reader-only live region (REQ-130) */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ==========================================================
+   Base UI Components (TASK-004) — REQ-114, REQ-115
+   Reusable, token-driven components. Base font ≥16px (REQ-101).
+   ========================================================== */
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.625rem 1.25rem;
+  font-size: 1rem;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.btn:focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-ink);
+  box-shadow: var(--shadow-sm);
+}
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-border);
+}
+.btn-secondary:hover {
+  background-color: var(--color-cloud);
+}
+.btn-ghost {
+  background-color: transparent;
+  color: var(--color-primary-darker);
+}
+.btn-ghost:hover {
+  background-color: var(--color-primary-light);
+}
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+}
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+.btn-block {
+  display: flex;
+  width: 100%;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.card-body {
+  padding: 1.5rem;
+}
+.card-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.125rem;
+  line-height: 1.3;
+  color: var(--color-ink);
+  margin: 0 0 0.5rem;
+}
+.card-text {
+  color: var(--color-slate);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  margin: 0;
+}
+.card-media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-primary {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-darker);
+}
+
+/* ---------- Forms ---------- */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+.form-label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--color-ink);
+  margin-bottom: 0.375rem;
+}
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.625rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.form-control::placeholder {
+  color: var(--color-muted);
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.25);
+}
+.form-control.is-invalid,
+.form-control[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+.form-control.is-invalid:focus,
+.form-control[aria-invalid='true']:focus {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.25);
+}
+.form-hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+.form-error {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--color-error);
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1rem;
+  font-size: 0.9375rem;
+  border: 1px solid transparent;
+}
+.alert-success {
+  background-color: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+.alert-error {
+  background-color: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+.alert-info {
+  background-color: #ecfeff;
+  color: #155e75;
+  border-color: #a5f3fc;
+}
+
+/* ---------- Typography helpers ---------- */
+.lead {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--color-slate);
+}
+.text-muted {
+  color: var(--color-muted);
+}
+
+/* ---------- Category filter (REQ-035, REQ-036) ---------- */
+.filter-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-slate);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+.filter-btn:hover {
+  background-color: var(--color-cloud);
+  border-color: #cbd5e1;
+}
+.filter-btn[aria-pressed='true'] {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-ink);
+}
+
+/* Gallery grid for project detail pages (REQ-039) */
+.gallery {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 768px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.gallery > img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+}
+
+/* ---------- Footer text colours (TASK-018, REQ-097) ----------
+ * The inline Tailwind config defines a custom `slate` colour, which replaces
+ * Tailwind's default slate scale. Utilities such as `text-slate-300` /
+ * `text-slate-400` therefore do not resolve and text would inherit ink on the
+ * dark footer (1:1 contrast). These rules restore the intended colours:
+ * slate-300 on ink is 11.0:1, slate-400 on ink is 6.6:1 (both AA).
+ */
+footer {
+  color: #cbd5e1;
+}
+footer address,
+footer .text-slate-400 {
+  color: #94a3b8;
+}
+
+/* ---------- Testimonial carousel (TASK-013, REQ-049) ---------- */
+.carousel {
+  position: relative;
+}
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-slide {
+  scroll-snap-align: start;
+  flex: 0 0 100%;
+  display: flex;
+}
+.carousel-slide > .card {
+  width: 100%;
+}
+@media (min-width: 640px) {
+  .carousel-slide {
+    flex-basis: calc((100% - 1.5rem) / 2);
+  }
+}
+@media (min-width: 1024px) {
+  .carousel-slide {
+    flex-basis: calc((100% - 3rem) / 3);
+  }
+}
+.carousel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.carousel-btn:hover:not(:disabled) {
+  background-color: var(--color-cloud);
+}
+.carousel-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.carousel-dots {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  align-items: center;
+  margin-top: 1.5rem;
+}
+.carousel-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 0;
+  background-color: #cbd5e1;
+  cursor: pointer;
+}
+.carousel-dot[aria-current='true'] {
+  width: 26px;
+  background-color: var(--color-primary-darker);
+}
+/* Larger hit area without changing the visual dot size */
+.carousel-dot::before {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: -17px 0;
+}
+.rating {
+  display: flex;
+  gap: 2px;
+  /* amber-700: 5.9:1 on white, restoring WCAG AA for the star rating glyphs
+     (amber-500 was 2.2:1 — REQ-097) */
+  color: #b45309;
+  font-size: 0.875rem;
+  line-height: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    scroll-behavior: auto;
+  }
+}
