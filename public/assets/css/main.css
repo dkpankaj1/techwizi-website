@@ -892,6 +892,20 @@ body.chat-open {
 .form-group {
     margin-bottom: 1.25rem;
 }
+/* Enquiry form controls spacing with its space-y / grid gap utilities */
+.enquiry-form .form-group {
+    margin-bottom: 0;
+}
+.enquiry-form .form-label {
+    margin-bottom: 0.25rem;
+}
+.enquiry-form .form-hint,
+.enquiry-form .form-error {
+    margin-top: 0.125rem;
+}
+.enquiry-card .section-eyebrow {
+    margin-bottom: 0.25rem;
+}
 .form-label {
     display: block;
     font-weight: 600;
@@ -913,6 +927,10 @@ body.chat-open {
     transition:
         border-color 0.15s ease,
         box-shadow 0.15s ease;
+}
+/* Inputs and selects share one height so mixed rows line up; textarea stays auto */
+.form-control:not(textarea) {
+    height: 2.875rem;
 }
 .form-control::placeholder {
     color: var(--color-muted);
