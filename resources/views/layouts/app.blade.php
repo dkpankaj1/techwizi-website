@@ -69,6 +69,9 @@
 
     <!-- Base styles & design tokens -->
     <link rel="stylesheet" href="{{ asset('assets/css/main.css') }}" />
+    <script>
+        document.documentElement.classList.add('js');
+    </script>
     @stack('head')
 </head>
 

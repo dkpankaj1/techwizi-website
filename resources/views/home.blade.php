@@ -9,42 +9,44 @@
 @section('og_type', 'website')
 
 @section('content')
-    <main id="main">
+    <main id="main" data-animate>
 
         <!-- ===== Hero (TASK-005, REQ-001) ===== -->
         <section class="relative overflow-hidden bg-ink text-white" aria-labelledby="hero-title">
             <div class="hero-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
-            <div class="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary/25 blur-3xl"
+            <div class="hero-orb pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-primary/25 blur-3xl"
                 aria-hidden="true"></div>
-            <div class="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-primary-darker/40 blur-3xl"
+            <div class="hero-orb pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-primary-darker/40 blur-3xl"
                 aria-hidden="true"></div>
 
             <div
                 class="relative mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-2 lg:items-center lg:px-8">
                 <div>
-                    <p
-                        class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-100">
+                    <p class="hero-in inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-100"
+                        style="--hero-delay: 60ms">
                         <span class="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true"></span>
                         Web · Software · IT Solutions
                     </p>
                     <h1 id="hero-title"
-                        class="mt-4 text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
+                        class="hero-in mt-4 text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl"
+                        style="--hero-delay: 140ms">
                         Empowering businesses with
                         <span class="text-primary">smart technology</span> solutions
                     </h1>
-                    <p class="mt-4 max-w-xl text-base text-orange-100/80 sm:text-lg">
+                    <p class="hero-in mt-4 max-w-xl text-base text-orange-100/80 sm:text-lg" style="--hero-delay: 220ms">
                         TechWizi builds web platforms, custom software, mobile apps and
                         secure IT infrastructure that help your business grow with
                         confidence.
                     </p>
-                    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                    <div class="hero-in mt-6 flex flex-col gap-3 sm:flex-row" style="--hero-delay: 300ms">
                         <a href="{{ route('contact') }}"
                             class="btn btn-lg bg-primary text-ink shadow-lg hover:bg-primary-dark">Request a service</a>
                         <a href="{{ route('services.index') }}"
                             class="btn btn-lg border border-white/25 bg-white/5 text-white hover:bg-white/10">Explore
                             services →</a>
                     </div>
-                    <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-orange-100/90">
+                    <ul class="hero-in mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-orange-100/90"
+                        style="--hero-delay: 380ms">
                         <li class="flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -72,7 +74,7 @@
                     </ul>
                 </div>
 
-                <div class="relative hidden lg:block">
+                <div class="hero-in relative hidden lg:block" style="--hero-delay: 220ms">
                     <div class="absolute -inset-4 rounded-3xl border border-white/10" aria-hidden="true"></div>
                     <div class="relative rounded-2xl border border-white/15 bg-white/5 p-2 shadow-2xl">
                         <img src="https://placehold.co/640x420/9a3412/ffffff?text=Wizi"
@@ -81,13 +83,14 @@
                             loading="eager" />
                     </div>
                     <div
-                        class="absolute -bottom-6 -left-6 rounded-xl border border-white/15 bg-ink/90 px-5 py-4 shadow-xl backdrop-blur">
+                        class="hero-float absolute -bottom-6 -left-6 rounded-xl border border-white/15 bg-ink/90 px-5 py-4 shadow-xl backdrop-blur">
                         <p class="font-heading text-2xl font-bold text-white">
                             50<span class="text-primary">+</span>
                         </p>
                         <p class="text-xs text-orange-100/80">Projects delivered</p>
                     </div>
-                    <div class="absolute -right-4 top-8 rounded-xl bg-primary px-4 py-3 text-ink shadow-xl">
+                    <div class="hero-float absolute -right-4 top-8 rounded-xl bg-primary px-4 py-3 text-ink shadow-xl"
+                        style="--float-delay: 2s">
                         <p class="font-heading text-xl font-bold">40+</p>
                         <p class="text-xs font-medium">Happy clients</p>
                     </div>
@@ -99,7 +102,7 @@
         <section class="bg-surface" aria-labelledby="overview-title">
             <div
                 class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
-                <div>
+                <div data-reveal>
                     <p class="section-eyebrow">Who we are</p>
                     <h2 id="overview-title" class="text-3xl font-bold tracking-tight sm:text-4xl">
                         A technology partner built on reliability and results
@@ -119,7 +122,7 @@
                     </div>
                 </div>
 
-                <div class="relative">
+                <div class="relative" data-reveal style="--reveal-delay: 120ms">
                     <div class="pointer-events-none absolute -bottom-5 -right-5 hidden h-full w-full rounded-3xl border-2 border-primary/25 sm:block"
                         aria-hidden="true"></div>
                     <div class="relative grid grid-cols-2 gap-4">
@@ -162,7 +165,7 @@
             <div class="dot-grid pointer-events-none absolute inset-0" aria-hidden="true"></div>
             <div
                 class="relative mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-12 lg:items-start lg:gap-14 lg:px-8">
-                <div class="lg:col-span-5">
+                <div class="lg:col-span-5" data-reveal>
                     <p class="section-eyebrow">Why Wizi</p>
                     <h2 id="why-title" class="text-3xl font-bold tracking-tight sm:text-4xl">
                         Why choose Wizi
@@ -173,7 +176,7 @@
                     </p>
                     <a href="{{ route('about') }}" class="btn btn-secondary mt-7">Meet the team →</a>
                 </div>
-                <div class="grid gap-4 lg:col-span-7">
+                <div class="grid gap-4 lg:col-span-7" data-reveal-group>
                     <div
                         class="flex gap-5 rounded-2xl border border-orange-100 bg-surface p-6 shadow-sm transition hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-md">
                         <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary-light text-primary-darker"
@@ -256,7 +259,7 @@
         <!-- ===== How we work (client request 2026-12-13) ===== -->
         <section class="border-y border-border bg-cloud" aria-labelledby="process-title">
             <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-                <div class="max-w-2xl">
+                <div class="max-w-2xl" data-reveal>
                     <p class="section-eyebrow">How we work</p>
                     <h2 id="process-title" class="text-3xl font-bold tracking-tight sm:text-4xl">
                         A clear process from idea to launch
@@ -267,7 +270,7 @@
                     </p>
                 </div>
 
-                <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-8">
+                <ol class="mt-12 grid gap-10 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-8" data-reveal-group>
                     <li class="process-step">
                         <span
                             class="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-primary font-heading text-lg font-bold text-ink shadow-sm">01</span>
@@ -326,7 +329,7 @@
         <!-- ===== Featured services (TASK-006, REQ-003) ===== -->
         <section class="bg-surface" aria-labelledby="services-title">
             <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-                <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between" data-reveal>
                     <div>
                         <p class="section-eyebrow">What we do</p>
                         <h2 id="services-title" class="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -340,7 +343,7 @@
                         services</a>
                 </div>
 
-                <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <ul class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
                     <li
                         class="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface p-6 shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
                         <span
@@ -427,7 +430,7 @@
             <div class="pointer-events-none absolute -right-24 top-1/3 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
                 aria-hidden="true"></div>
             <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-                <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between" data-reveal>
                     <div>
                         <p class="section-eyebrow section-eyebrow--light">
                             Selected work
@@ -444,7 +447,7 @@
                         projects</a>
                 </div>
 
-                <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group>
                     <article
                         class="group overflow-hidden rounded-2xl bg-surface text-ink shadow-lg transition hover:-translate-y-1">
                         <div class="relative overflow-hidden">
@@ -512,13 +515,13 @@
             aria-labelledby="stats-title">
             <div class="dot-grid-light pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
             <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
-                <div class="flex justify-center">
+                <div class="flex justify-center" data-reveal>
                     <p class="section-eyebrow section-eyebrow--on-brand">
                         By the numbers
                     </p>
                 </div>
                 <h2 id="stats-title" class="sr-only">Our achievements</h2>
-                <dl class="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:gap-y-0">
+                <dl class="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:gap-y-0" data-reveal-group>
                     <div
                         class="flex flex-col items-center px-4 text-center lg:border-l lg:border-white/20 lg:first:border-l-0">
                         <dt class="order-2 mt-2 text-sm font-medium text-orange-100">
@@ -563,7 +566,7 @@
         <section class="relative overflow-hidden border-y border-border bg-cloud" aria-labelledby="testimonials-title">
             <div class="dot-grid pointer-events-none absolute inset-0 opacity-70" aria-hidden="true"></div>
             <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-                <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+                <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between" data-reveal>
                     <div>
                         <p class="section-eyebrow">Client stories</p>
                         <h2 id="testimonials-title" class="text-3xl font-bold tracking-tight sm:text-4xl">
@@ -577,7 +580,7 @@
                         testimonials</a>
                 </div>
 
-                <div
+                <div data-reveal-group
                     class="testimonial-scroll mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0">
                     <figure class="relative flex flex-col rounded-2xl border border-border bg-surface p-6 shadow-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
@@ -663,7 +666,7 @@
         <!-- ===== Contact CTA (TASK-007, REQ-008/009) ===== -->
         <section class="bg-surface" aria-labelledby="cta-title">
             <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-                <div class="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 sm:px-12 sm:py-16">
+                <div class="relative overflow-hidden rounded-3xl bg-ink px-6 py-12 sm:px-12 sm:py-16" data-reveal>
                     <div class="dot-grid-light pointer-events-none absolute inset-0 opacity-30" aria-hidden="true"></div>
                     <div class="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary/25 blur-3xl"
                         aria-hidden="true"></div>
