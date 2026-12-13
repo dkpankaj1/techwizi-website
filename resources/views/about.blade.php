@@ -18,22 +18,22 @@
                 aria-hidden="true"></div>
             <div class="pointer-events-none absolute -bottom-32 -left-24 h-80 w-80 rounded-full bg-primary-darker/40 blur-3xl"
                 aria-hidden="true"></div>
-            <div class="relative mx-auto max-w-7xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
+            <div class="relative mx-auto max-w-7xl px-4 py-10 text-center sm:px-6 sm:py-12 lg:px-8">
                 <p
                     class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-100">
                     <span class="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true"></span>
                     About Us
                 </p>
                 <h1 id="about-title"
-                    class="mx-auto mt-6 max-w-4xl text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+                    class="mx-auto mt-4 max-w-4xl text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
                     Technology partners you can
                     <span class="text-primary">trust</span>
                 </h1>
-                <p class="mx-auto mt-6 max-w-2xl text-base text-orange-100/80 sm:text-lg">
+                <p class="mx-auto mt-4 max-w-2xl text-base text-orange-100/80 sm:text-lg">
                     TechWizi is a team of engineers and problem-solvers helping
                     businesses turn ideas into reliable digital products.
                 </p>
-                <div class="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+                <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
                     <a href="#history" class="btn btn-lg bg-primary text-ink hover:bg-primary-dark">Our story</a>
                     <a href="{{ route('contact') }}"
                         class="btn btn-lg border border-white/25 bg-white/5 text-white hover:bg-white/10">Work with us →</a>

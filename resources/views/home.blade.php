@@ -20,7 +20,7 @@
                 aria-hidden="true"></div>
 
             <div
-                class="relative mx-auto grid max-w-7xl gap-14 px-4 py-14 sm:px-6 sm:py-20 lg:grid-cols-2 lg:items-center lg:gap-10 lg:px-8">
+                class="relative mx-auto grid max-w-7xl gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-2 lg:items-center lg:px-8">
                 <div>
                     <p
                         class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-orange-100">
@@ -28,23 +28,23 @@
                         Web · Software · IT Solutions
                     </p>
                     <h1 id="hero-title"
-                        class="mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+                        class="mt-4 text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">
                         Empowering businesses with
                         <span class="text-primary">smart technology</span> solutions
                     </h1>
-                    <p class="mt-6 max-w-xl text-base text-orange-100/80 sm:text-lg">
+                    <p class="mt-4 max-w-xl text-base text-orange-100/80 sm:text-lg">
                         TechWizi builds web platforms, custom software, mobile apps and
                         secure IT infrastructure that help your business grow with
                         confidence.
                     </p>
-                    <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+                    <div class="mt-6 flex flex-col gap-3 sm:flex-row">
                         <a href="{{ route('contact') }}"
                             class="btn btn-lg bg-primary text-ink shadow-lg hover:bg-primary-dark">Request a service</a>
                         <a href="{{ route('services.index') }}"
                             class="btn btn-lg border border-white/25 bg-white/5 text-white hover:bg-white/10">Explore
                             services →</a>
                     </div>
-                    <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-orange-100/90">
+                    <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-3 text-sm text-orange-100/90">
                         <li class="flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24"
                                 fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
@@ -77,7 +77,8 @@
                     <div class="relative rounded-2xl border border-white/15 bg-white/5 p-2 shadow-2xl">
                         <img src="https://placehold.co/640x420/9a3412/ffffff?text=Wizi"
                             alt="TechWizi delivering technology solutions" width="640" height="420"
-                            class="w-full rounded-xl" fetchpriority="high" decoding="async" loading="eager" />
+                            class="h-64 w-full rounded-xl object-cover sm:h-72" fetchpriority="high" decoding="async"
+                            loading="eager" />
                     </div>
                     <div
                         class="absolute -bottom-6 -left-6 rounded-xl border border-white/15 bg-ink/90 px-5 py-4 shadow-xl backdrop-blur">
