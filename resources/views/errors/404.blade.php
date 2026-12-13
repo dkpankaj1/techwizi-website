@@ -9,7 +9,7 @@
 @section('og_type', 'website')
 
 @section('content')
-    <main id="main">
+    <main id="main" data-animate="auto">
 
         <!-- ===== 404 hero (REQ-070) ===== -->
         <section class="relative overflow-hidden bg-ink text-white" aria-labelledby="error-title">

@@ -1365,3 +1365,188 @@ section[aria-labelledby="helpful-title"] .card:hover {
     border-color: rgba(249, 115, 22, 0.4);
     box-shadow: var(--shadow-md);
 }
+
+/* ==========================================================
+   Page motion (feature/page-animations)
+   Home page entrance/scroll reveals. Content is fully visible
+   without JS; reduced-motion users get no movement (REQ-078).
+   ========================================================== */
+.hero-in {
+    animation: hero-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: var(--hero-delay, 0ms);
+}
+@keyframes hero-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-float {
+    animation: hero-float 6s ease-in-out infinite;
+    animation-delay: var(--float-delay, 1.2s);
+}
+@keyframes hero-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.hero-orb {
+    animation: hero-orb 14s ease-in-out infinite alternate;
+}
+@keyframes hero-orb {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+        transform: translate3d(-24px, 18px, 0) scale(1.08);
+    }
+}
+
+/* Scroll reveal uses `translate` rather than `transform` so it never
+   overrides the Tailwind hover transforms on cards. */
+.js [data-animate] [data-reveal],
+.js [data-animate] [data-reveal-group] > * {
+    opacity: 0;
+    translate: 0 22px;
+}
+.js [data-animate] [data-reveal].is-revealed,
+.js [data-animate] [data-reveal-group].is-revealed > * {
+    opacity: 1;
+    translate: 0 0;
+    animation: reveal-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--reveal-delay, 0ms);
+}
+@keyframes reveal-in {
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+.js [data-animate] [data-reveal-group].is-revealed > *:nth-child(2) {
+    animation-delay: 90ms;
+}
+.js [data-animate] [data-reveal-group].is-revealed > *:nth-child(3) {
+    animation-delay: 180ms;
+}
+.js [data-animate] [data-reveal-group].is-revealed > *:nth-child(4) {
+    animation-delay: 270ms;
+}
+.js [data-animate] [data-reveal-group].is-revealed > *:nth-child(5) {
+    animation-delay: 360ms;
+}
+
+/* Eyebrow rules draw in with their heading block. */
+.js [data-animate] [data-reveal] .section-eyebrow::before,
+.js [data-animate] [data-reveal-group] .section-eyebrow::before {
+    transform: scaleX(0.2);
+    transform-origin: left center;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.js [data-animate] [data-reveal].is-revealed .section-eyebrow::before,
+.js [data-animate] [data-reveal-group].is-revealed .section-eyebrow::before {
+    transform: scaleX(1);
+}
+
+/* Auto mode: content pages get a hero entrance plus one scroll reveal
+   per content section, without individual data-reveal hooks. */
+.js [data-animate="auto"] > section:first-of-type > div:last-child > * {
+    animation: hero-in 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.js
+    [data-animate="auto"]
+    > section:first-of-type
+    > div:last-child
+    > *:nth-child(1) {
+    animation-delay: 40ms;
+}
+.js
+    [data-animate="auto"]
+    > section:first-of-type
+    > div:last-child
+    > *:nth-child(2) {
+    animation-delay: 120ms;
+}
+.js
+    [data-animate="auto"]
+    > section:first-of-type
+    > div:last-child
+    > *:nth-child(3) {
+    animation-delay: 200ms;
+}
+.js
+    [data-animate="auto"]
+    > section:first-of-type
+    > div:last-child
+    > *:nth-child(4) {
+    animation-delay: 280ms;
+}
+.js
+    [data-animate="auto"]
+    > section:first-of-type
+    > div:last-child
+    > *:nth-child(5) {
+    animation-delay: 360ms;
+}
+.js [data-animate="auto"] > section:not(:first-of-type) > div:last-child {
+    opacity: 0;
+    translate: 0 24px;
+}
+.js [data-animate="auto"] > section.is-revealed > div:last-child {
+    opacity: 1;
+    translate: 0 0;
+    animation: reveal-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Keep the ambient glow static on small screens to protect mobile paint cost. */
+@media (max-width: 767px) {
+    .hero-orb {
+        animation: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js [data-animate] [data-reveal],
+    .js [data-animate] [data-reveal].is-revealed,
+    .js [data-animate] [data-reveal-group] > *,
+    .js [data-animate] [data-reveal-group].is-revealed > * {
+        opacity: 1;
+        translate: 0 0;
+        animation: none;
+        transition: none;
+    }
+    .hero-in,
+    .hero-float,
+    .hero-orb {
+        animation: none;
+    }
+    .js [data-animate="auto"] > section:first-of-type > div:last-child > * {
+        animation: none;
+    }
+    .js [data-animate="auto"] > section:not(:first-of-type) > div:last-child,
+    .js [data-animate="auto"] > section.is-revealed > div:last-child {
+        opacity: 1;
+        translate: 0 0;
+        animation: none;
+        transition: none;
+    }
+    .js [data-animate] [data-reveal] .section-eyebrow::before,
+    .js [data-animate] [data-reveal-group] .section-eyebrow::before,
+    .js [data-animate] [data-reveal].is-revealed .section-eyebrow::before,
+    .js
+        [data-animate]
+        [data-reveal-group].is-revealed
+        .section-eyebrow::before {
+        transform: none;
+        transition: none;
+    }
+}

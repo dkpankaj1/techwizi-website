@@ -9,7 +9,7 @@
 @section('og_type', 'website')
 
 @section('content')
-    <main id="main">
+    <main id="main" data-animate="auto">
 
         <!-- ===== Detail hero (REQ-023, REQ-024) ===== -->
         <section class="relative overflow-hidden bg-ink text-white" aria-labelledby="service-title">

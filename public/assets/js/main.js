@@ -888,6 +888,78 @@
 
     buildChat();
 
+    /* ---------------- Scroll reveal animations (feature/page-animations) ---------------- */
+    var revealTargets = document.querySelectorAll(
+        "[data-animate] [data-reveal], [data-animate] [data-reveal-group]",
+    );
+    if (revealTargets.length) {
+        var revealAll = function () {
+            Array.prototype.forEach.call(revealTargets, function (el) {
+                el.classList.add("is-revealed");
+            });
+        };
+        var reduceReveal = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        if (reduceReveal || !("IntersectionObserver" in window)) {
+            revealAll();
+        } else {
+            var revealObserver = new IntersectionObserver(
+                function (entries) {
+                    entries.forEach(function (en) {
+                        if (!en.isIntersecting) return;
+                        en.target.classList.add("is-revealed");
+                        revealObserver.unobserve(en.target);
+                    });
+                },
+                { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+            );
+            Array.prototype.forEach.call(revealTargets, function (el) {
+                revealObserver.observe(el);
+            });
+        }
+    }
+
+    /* ---------------- Automatic page section reveals (feature/page-animations) ---------------- */
+    var autoRevealPage = document.querySelector('[data-animate="auto"]');
+    if (autoRevealPage) {
+        var autoSections = Array.prototype.slice
+            .call(autoRevealPage.children)
+            .filter(function (el) {
+                return el.tagName === "SECTION";
+            })
+            .slice(1);
+        var revealAutoSections = function () {
+            autoSections.forEach(function (section) {
+                section.classList.add("is-revealed");
+            });
+        };
+        var reduceAutoMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        if (autoSections.length) {
+            if (reduceAutoMotion || !("IntersectionObserver" in window)) {
+                revealAutoSections();
+            } else {
+                var autoObserver = new IntersectionObserver(
+                    function (entries) {
+                        entries.forEach(function (en) {
+                            if (!en.isIntersecting) return;
+                            en.target.classList.add("is-revealed");
+                            autoObserver.unobserve(en.target);
+                        });
+                    },
+                    { threshold: 0.01, rootMargin: "0px 0px -6% 0px" },
+                );
+                autoSections.forEach(function (section) {
+                    autoObserver.observe(section);
+                });
+            }
+        }
+    }
+
     /* ---------------- Animated stat counters (TASK-007, REQ-006) ---------------- */
     var counters = document.querySelectorAll("[data-count]");
     if (counters.length) {
