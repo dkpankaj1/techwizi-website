@@ -6,6 +6,13 @@ it('renders the home page', function () {
         ->assertSee('TechWizi');
 });
 
+it('exposes route-backed links for the mobile More menu', function () {
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('data-sheet-about="'.route('about').'"', false)
+        ->assertSee('data-sheet-testimonials="'.route('testimonials').'"', false);
+});
+
 it('renders every top-level page', function (string $uri) {
     $this->get($uri)->assertOk();
 })->with([

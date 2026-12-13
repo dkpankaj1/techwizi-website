@@ -577,7 +577,8 @@
                         testimonials</a>
                 </div>
 
-                <div class="mt-12 grid gap-6 md:grid-cols-3">
+                <div
+                    class="testimonial-scroll mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:pb-0">
                     <figure class="relative flex flex-col rounded-2xl border border-border bg-surface p-6 shadow-sm">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
                             class="pointer-events-none absolute right-5 top-5 h-9 w-9 text-primary-light"
@@ -653,6 +654,9 @@
                         </figcaption>
                     </figure>
                 </div>
+                <p class="mt-3 text-center text-xs text-muted md:hidden">
+                    Swipe to read more →
+                </p>
             </div>
         </section>
 
