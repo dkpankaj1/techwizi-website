@@ -343,42 +343,60 @@
                 <ul class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     <li
                         class="group overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-                        <img src="https://placehold.co/400x400/ffedd5/c2410c?text=AR" alt="Portrait of A. Rahman"
-                            width="400" height="400" class="aspect-square w-full object-cover" loading="lazy" />
+                        <img src="{{ asset('images/team/dipankar-kumar-pankaj.jpg') }}" alt="Portrait of Dipankar Kumar"
+                            width="460" height="460"
+                            class="mx-auto mt-6 h-40 w-40 rounded-full object-cover sm:h-48 sm:w-48" loading="lazy" />
                         <div class="p-5 text-center">
-                            <h3 class="font-heading text-lg font-semibold text-ink">A. Rahman</h3>
-                            <p class="mt-1 text-sm font-medium text-primary-darker">Lead Engineer</p>
-                            <p class="mt-2 text-sm text-muted">Web platforms &amp; architecture</p>
+                            <h3 class="font-heading text-lg font-semibold text-ink">Dipankar Kumar</h3>
+                            <p class="mt-1 text-sm font-medium text-primary-darker">
+                                Software Development
+                            </p>
+                            <p class="mt-2 text-sm text-muted">
+                                Laravel &middot; React.js &middot; Inertia.js &middot; RAG &amp; Vector Search &middot; PHP
+                                &middot; MySQL &middot; PostgreSQL
+                            </p>
                         </div>
                     </li>
                     <li
                         class="group overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-                        <img src="https://placehold.co/400x400/fed7aa/9a3412?text=SA" alt="Portrait of S. Ali"
-                            width="400" height="400" class="aspect-square w-full object-cover" loading="lazy" />
+                        <img src="{{ asset('images/team/yogesh-prajapati.jpg') }}" alt="Portrait of Yogesh Prajapati"
+                            width="400" height="400"
+                            class="mx-auto mt-6 h-40 w-40 rounded-full object-cover sm:h-48 sm:w-48" loading="lazy" />
                         <div class="p-5 text-center">
-                            <h3 class="font-heading text-lg font-semibold text-ink">S. Ali</h3>
-                            <p class="mt-1 text-sm font-medium text-primary-darker">Project Manager</p>
-                            <p class="mt-2 text-sm text-muted">Planning, delivery &amp; communication</p>
+                            <h3 class="font-heading text-lg font-semibold text-ink">Yogesh Prajapati</h3>
+                            <p class="mt-1 text-sm font-medium text-primary-darker">
+                                Software Development
+                            </p>
+                            <p class="mt-2 text-sm text-muted">
+                                MERN Stack Developer &middot; Java &amp; DSA &middot; Open Source Contributor
+                                (GSSoC’25 &amp; OSCI’25)
+                            </p>
                         </div>
                     </li>
                     <li
                         class="group overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-                        <img src="https://placehold.co/400x400/ffedd5/ea580c?text=MC" alt="Portrait of M. Chen"
-                            width="400" height="400" class="aspect-square w-full object-cover" loading="lazy" />
+                        <img src="{{ asset('images/team/nasir-husain.jpg') }}" alt="Portrait of Nasir Husain"
+                            width="400" height="400"
+                            class="mx-auto mt-6 h-40 w-40 rounded-full object-cover sm:h-48 sm:w-48" loading="lazy" />
                         <div class="p-5 text-center">
-                            <h3 class="font-heading text-lg font-semibold text-ink">M. Chen</h3>
-                            <p class="mt-1 text-sm font-medium text-primary-darker">Solutions Architect</p>
-                            <p class="mt-2 text-sm text-muted">Custom software &amp; integrations</p>
+                            <h3 class="font-heading text-lg font-semibold text-ink">Nasir Husain</h3>
+                            <p class="mt-1 text-sm font-medium text-primary-darker">
+                                Junior Tech Intern
+                            </p>
+                            <p class="mt-2 text-sm text-muted">
+                                Office productivity tools &amp; basic networking
+                            </p>
                         </div>
                     </li>
                     <li
                         class="group overflow-hidden rounded-2xl border border-border bg-surface shadow-sm transition hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg">
-                        <img src="https://placehold.co/400x400/fed7aa/c2410c?text=NG" alt="Portrait of N. Gomez"
-                            width="400" height="400" class="aspect-square w-full object-cover" loading="lazy" />
+                        <div class="mx-auto mt-6 flex h-40 w-40 items-center justify-center rounded-full bg-primary-light font-heading text-3xl font-bold text-primary-darker sm:h-48 sm:w-48"
+                            aria-hidden="true">AA</div>
                         <div class="p-5 text-center">
-                            <h3 class="font-heading text-lg font-semibold text-ink">N. Gomez</h3>
-                            <p class="mt-1 text-sm font-medium text-primary-darker">Support Lead</p>
-                            <p class="mt-2 text-sm text-muted">Maintenance &amp; IT support</p>
+                            <h3 class="font-heading text-lg font-semibold text-ink">Ajaj Alam</h3>
+                            <p class="mt-1 text-sm font-medium text-primary-darker">
+                                Software Development
+                            </p>
                         </div>
                     </li>
                 </ul>
