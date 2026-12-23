@@ -7,25 +7,26 @@
  * them from this object, so an update here changes every page.
  * ------------------------------------------------------------------ */
 window.wiziConfig = {
-  brand: 'Wizi',
-  address: {
-    line1: '123 Business Avenue, Suite 100',
-    line2: 'Your City, 00000',
-  },
-  phone: {
-    display: '+1 (555) 010-2030',
-    href: 'tel:+15550102030',
-  },
-  email: {
-    display: 'hello@wizi.example',
-    href: 'mailto:hello@wizi.example',
-  },
-  hours: 'Mon-Fri, 9:00-18:00',
-  mapsUrl:
-    'https://www.google.com/maps/dir/?api=1&destination=123+Business+Avenue+Suite+100+Your+City',
-  socials: {
-    facebook: { name: 'Facebook', url: 'https://www.facebook.com/' },
-    instagram: { name: 'Instagram', url: 'https://www.instagram.com/' },
-    linkedin: { name: 'LinkedIn', url: 'https://www.linkedin.com/' },
-  },
+    brand: "Wizi",
+    address: {
+        line1: "Telganwa, Hata-Piprich Road",
+        line2: "Kushinagar, Uttar Pradesh 274149",
+    },
+    phone: {
+        display: "+91-9919823355",
+        href: "tel:+919919823355",
+    },
+    email: {
+        display: "techwiziofficial@gmail.com",
+        href: "mailto:techwiziofficial@gmail.com",
+    },
+    whatsapp: "https://wa.me/919919823355",
+    hours: "Mon-Fri, 9:00-18:00",
+    mapsUrl:
+        "https://www.google.com/maps/dir/?api=1&destination=Telganwa+Hata-Piprich+Road+Kushinagar+Uttar+Pradesh+274149",
+    socials: {
+        facebook: { name: "Facebook", url: "https://www.facebook.com/" },
+        instagram: { name: "Instagram", url: "https://www.instagram.com/" },
+        linkedin: { name: "LinkedIn", url: "https://www.linkedin.com/" },
+    },
 };

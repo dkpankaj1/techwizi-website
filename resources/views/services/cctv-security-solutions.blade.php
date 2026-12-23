@@ -57,8 +57,8 @@
         <section class="service-overview bg-surface" aria-labelledby="overview-title">
             <div
                 class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
-                <img src="https://placehold.co/800x600/dbeafe/1e3a8a?text=CCTV+%26+Security"
-                    alt="Security cameras monitoring a commercial building entrance" width="800" height="600"
+                <img src="{{ asset('images/services/cctv-security-solutions.webp') }}"
+                    alt="TechWizi CCTV cameras with a live surveillance monitoring dashboard" width="1448" height="1086"
                     class="h-72 w-full object-cover sm:h-96" loading="lazy" />
                 <div>
                     <p class="section-eyebrow">Overview</p>

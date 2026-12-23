@@ -13,6 +13,18 @@ it('exposes route-backed links for the mobile More menu', function () {
         ->assertSee('data-sheet-testimonials="'.route('testimonials').'"', false);
 });
 
+it('renders mobile Services and Projects sheet triggers with active routes', function () {
+    $this->get('/services')
+        ->assertOk()
+        ->assertSee('data-sheet-menu="services"', false)
+        ->assertSee('aria-current="page"', false);
+
+    $this->get('/projects')
+        ->assertOk()
+        ->assertSee('data-sheet-menu="projects"', false)
+        ->assertSee('aria-current="page"', false);
+});
+
 it('renders every top-level page', function (string $uri) {
     $this->get($uri)->assertOk();
 })->with([

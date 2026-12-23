@@ -81,9 +81,9 @@
                 <div class="relative">
                     <div class="pointer-events-none absolute -bottom-5 -right-5 hidden h-full w-full rounded-3xl border-2 border-primary/25 sm:block"
                         aria-hidden="true"></div>
-                    <img src="https://placehold.co/640x480/ffedd5/c2410c?text=Our+Story" alt="TechWizi team over the years"
-                        width="640" height="480" class="relative h-72 w-full rounded-2xl object-cover sm:h-96"
-                        loading="lazy" />
+                    <img src="{{ asset('images/about/about-story.webp') }}"
+                        alt="TechWizi team collaborating around a laptop in their office" width="1672" height="941"
+                        class="relative aspect-video w-full rounded-2xl object-cover" loading="lazy" />
                     <div
                         class="absolute -bottom-6 left-5 flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 shadow-lg">
                         <span
@@ -97,7 +97,7 @@
                             </svg>
                         </span>
                         <span>
-                            <span class="block font-heading text-lg font-bold text-ink">10+ years</span>
+                            <span class="block font-heading text-lg font-bold text-ink">5+ years</span>
                             <span class="block text-xs text-muted">Of hands-on delivery</span>
                         </span>
                     </div>
@@ -300,7 +300,7 @@
                             Happy clients
                         </dt>
                         <dd class="order-1 font-heading text-4xl font-bold text-white sm:text-5xl">
-                            <span data-count="40">40</span><span class="text-orange-200">+</span>
+                            <span data-count="50">50</span><span class="text-orange-200">+</span>
                         </dd>
                     </div>
                     <div
@@ -309,7 +309,7 @@
                             Years of experience
                         </dt>
                         <dd class="order-1 font-heading text-4xl font-bold text-white sm:text-5xl">
-                            <span data-count="10">10</span><span class="text-orange-200">+</span>
+                            <span data-count="5">5</span><span class="text-orange-200">+</span>
                         </dd>
                     </div>
                     <div

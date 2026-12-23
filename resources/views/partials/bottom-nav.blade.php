@@ -23,7 +23,7 @@
         </li>
         <li>
             <a href="{{ route('services.index') }}" class="bottom-nav-link"
-                @if (request()->routeIs('services.*')) aria-current="page" @endif>
+                @if (request()->routeIs('services.*')) aria-current="page" @endif data-sheet-menu="services">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                     aria-hidden="true">
@@ -37,7 +37,7 @@
         </li>
         <li>
             <a href="{{ route('projects.index') }}" class="bottom-nav-link"
-                @if (request()->routeIs('projects.*')) aria-current="page" @endif>
+                @if (request()->routeIs('projects.*')) aria-current="page" @endif data-sheet-menu="projects">
                 <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                     aria-hidden="true">

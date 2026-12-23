@@ -74,25 +74,29 @@
                     </ul>
                 </div>
 
-                <div class="hero-in relative hidden lg:block" style="--hero-delay: 220ms">
+                <div class="hero-in relative lg:block" style="--hero-delay: 220ms">
                     <div class="absolute -inset-4 rounded-3xl border border-white/10" aria-hidden="true"></div>
                     <div class="relative rounded-2xl border border-white/15 bg-white/5 p-2 shadow-2xl">
-                        <img src="https://placehold.co/640x420/9a3412/ffffff?text=Wizi"
-                            alt="TechWizi delivering technology solutions" width="640" height="420"
-                            class="h-64 w-full rounded-xl object-cover sm:h-72" fetchpriority="high" decoding="async"
-                            loading="eager" />
+                        <picture>
+                            <source media="(max-width: 1023px)"
+                                srcset="{{ asset('images/hero/hero-banner-mobile.webp') }}" />
+                            <img src="{{ asset('images/hero/hero-banner.webp') }}"
+                                alt="TechWizi delivering technology solutions" width="1672" height="941"
+                                class="aspect-4/5 w-full rounded-xl object-cover lg:aspect-video" fetchpriority="high"
+                                decoding="async" loading="eager" />
+                        </picture>
                     </div>
                     <div
-                        class="hero-float absolute -bottom-6 -left-6 rounded-xl border border-white/15 bg-ink/90 px-5 py-4 shadow-xl backdrop-blur">
+                        class="hero-float absolute -bottom-6 -left-6 hidden rounded-xl border border-white/15 bg-ink/90 px-5 py-4 shadow-xl backdrop-blur lg:block">
                         <p class="font-heading text-2xl font-bold text-white">
                             50<span class="text-primary">+</span>
                         </p>
                         <p class="text-xs text-orange-100/80">Projects delivered</p>
                     </div>
-                    <div class="hero-float absolute -right-4 top-8 rounded-xl bg-primary px-4 py-3 text-ink shadow-xl"
+                    <div class="hero-float absolute -right-4 top-8 hidden rounded-xl bg-primary px-4 py-3 text-ink shadow-xl lg:block"
                         style="--float-delay: 2s">
-                        <p class="font-heading text-xl font-bold">40+</p>
-                        <p class="text-xs font-medium">Happy clients</p>
+                        <p class="font-heading text-white text-xl font-bold">50+</p>
+                        <p class="text-xs text-white font-medium">Happy clients</p>
                     </div>
                 </div>
             </div>
@@ -126,15 +130,14 @@
                     <div class="pointer-events-none absolute -bottom-5 -right-5 hidden h-full w-full rounded-3xl border-2 border-primary/25 sm:block"
                         aria-hidden="true"></div>
                     <div class="relative grid grid-cols-2 gap-4">
-                        <img src="https://placehold.co/300x220/ffedd5/c2410c?text=Team"
-                            alt="TechWizi engineers collaborating" width="300" height="220"
-                            class="col-span-2 h-52 w-full rounded-2xl object-cover sm:h-64" loading="lazy" />
-                        <img src="https://placehold.co/300x220/ffedd5/c2410c?text=Office" alt="TechWizi office"
-                            width="300" height="220" class="h-36 w-full rounded-2xl object-cover sm:h-44"
+                        <img src="{{ asset('images/about/overview-team.webp') }}" alt="TechWizi engineers collaborating"
+                            width="300" height="220" class="col-span-2 h-52 w-full rounded-2xl object-cover sm:h-64"
                             loading="lazy" />
-                        <img src="https://placehold.co/300x220/ffedd5/c2410c?text=Projects" alt="Project showcase"
-                            width="300" height="220" class="h-36 w-full rounded-2xl object-cover sm:h-44"
-                            loading="lazy" />
+                        <img src="{{ asset('images/about/overview-office.webp') }}" alt="TechWizi office" width="300"
+                            height="220" class="h-36 w-full rounded-2xl object-cover sm:h-44" loading="lazy" />
+                        <img src="{{ asset('images/about/overview-projects.webp') }}"
+                            alt="TechWizi project dashboard displayed on a laptop and tablet" width="300"
+                            height="220" class="h-36 w-full rounded-2xl object-cover sm:h-44" loading="lazy" />
                     </div>
                     <div
                         class="absolute -bottom-6 left-5 flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3 shadow-lg">
@@ -151,7 +154,7 @@
                             </svg>
                         </span>
                         <span>
-                            <span class="block font-heading text-lg font-bold text-ink">10+ years</span>
+                            <span class="block font-heading text-lg font-bold text-ink">5+ years</span>
                             <span class="block text-xs text-muted">Delivering measurable results</span>
                         </span>
                     </div>
@@ -537,7 +540,7 @@
                             Happy clients
                         </dt>
                         <dd class="order-1 font-heading text-4xl font-bold text-white sm:text-5xl">
-                            <span data-count="40">40</span><span class="text-orange-200">+</span>
+                            <span data-count="50">50</span><span class="text-orange-200">+</span>
                         </dd>
                     </div>
                     <div
@@ -546,7 +549,7 @@
                             Years of experience
                         </dt>
                         <dd class="order-1 font-heading text-4xl font-bold text-white sm:text-5xl">
-                            <span data-count="10">10</span><span class="text-orange-200">+</span>
+                            <span data-count="5">5</span><span class="text-orange-200">+</span>
                         </dd>
                     </div>
                     <div

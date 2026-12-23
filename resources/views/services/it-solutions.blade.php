@@ -55,9 +55,9 @@
         <section class="service-overview bg-surface" aria-labelledby="overview-title">
             <div
                 class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
-                <img src="https://placehold.co/800x600/dbeafe/1e3a8a?text=IT+Solutions"
-                    alt="Server rack and network equipment in an IT room" width="800" height="600"
-                    class="h-72 w-full object-cover sm:h-96" loading="lazy" />
+                <img src="{{ asset('images/services/it-solutions.webp') }}"
+                    alt="TechWizi IT infrastructure workstation with a system uptime dashboard" width="1448"
+                    height="1086" class="h-72 w-full object-cover sm:h-96" loading="lazy" />
                 <div>
                     <p class="section-eyebrow">Overview</p>
                     <h2 id="overview-title" class="text-3xl font-bold tracking-tight sm:text-4xl">

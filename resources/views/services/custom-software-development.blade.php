@@ -57,8 +57,8 @@
         <section class="service-overview bg-surface" aria-labelledby="overview-title">
             <div
                 class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8">
-                <img src="https://placehold.co/800x600/dbeafe/1e3a8a?text=Custom+Software"
-                    alt="Team reviewing a custom software dashboard on screen" width="800" height="600"
+                <img src="{{ asset('images/services/custom-software-development.webp') }}"
+                    alt="TechWizi ERP dashboard with CRM, HRMS, finance and inventory modules" width="1448" height="1086"
                     class="h-72 w-full object-cover sm:h-96" loading="lazy" />
                 <div>
                     <p class="section-eyebrow">Overview</p>

@@ -240,7 +240,7 @@
                                         <label class="form-label" for="enquiry-phone">Phone <span
                                                 aria-hidden="true">*</span></label>
                                         <input class="form-control" id="enquiry-phone" name="phone" type="tel"
-                                            autocomplete="tel" placeholder="e.g. +1 555 010 2030" required
+                                            autocomplete="tel" placeholder="e.g. +91 99198 23355" required
                                             aria-describedby="enquiry-phone-hint enquiry-phone-error" />
                                         <span class="form-hint" id="enquiry-phone-hint">Digits with optional + ( ) - and
                                             spaces.</span>
