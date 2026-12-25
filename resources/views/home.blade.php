@@ -79,8 +79,8 @@
                     <div class="relative rounded-2xl border border-white/15 bg-white/5 p-2 shadow-2xl">
                         <picture>
                             <source media="(max-width: 1023px)"
-                                srcset="{{ asset('images/hero/hero-banner-mobile.webp') }}" />
-                            <img src="{{ asset('images/hero/hero-banner.webp') }}"
+                                srcset="{{ asset('images/hero/hero-banner-mobile.png') }}" />
+                            <img src="{{ asset('images/hero/hero-banner.png') }}"
                                 alt="TechWizi delivering technology solutions" width="1672" height="941"
                                 class="aspect-4/5 w-full rounded-xl object-cover lg:aspect-video" fetchpriority="high"
                                 decoding="async" loading="eager" />
