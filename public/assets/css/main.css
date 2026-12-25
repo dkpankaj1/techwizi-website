@@ -544,6 +544,37 @@ body.sheet-open {
     margin: 0;
     overflow-wrap: anywhere;
 }
+.chat-bubble-text p {
+    margin: 0 0 0.4rem;
+}
+.chat-bubble-text p:last-child {
+    margin-bottom: 0;
+}
+.chat-bubble-text ul,
+.chat-bubble-text ol {
+    margin: 0.25rem 0 0.4rem;
+    padding-left: 1.1rem;
+}
+.chat-bubble-text li {
+    margin-bottom: 0.15rem;
+}
+.chat-bubble-text strong {
+    font-weight: 600;
+}
+.chat-bubble-text code {
+    padding: 0.05rem 0.3rem;
+    border-radius: 0.3rem;
+    background: rgba(15, 23, 42, 0.08);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85em;
+}
+.chat-bubble-text a {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}
+.chat-bubble-text a:hover {
+    color: var(--color-primary-darker);
+}
 .chat-bubble-meta {
     margin: 0.25rem 0 0;
     font-size: 0.7rem;
@@ -734,8 +765,8 @@ body.chat-open {
         right: 1.5rem;
         top: auto;
         bottom: 1.5rem;
-        width: 24rem;
-        height: 32rem;
+        width: 26rem;
+        height: 36rem;
         max-height: calc(100vh - 3rem);
         border-radius: 1rem;
         box-shadow: -8px 8px 24px rgba(15, 23, 42, 0.18);

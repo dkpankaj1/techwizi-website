@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
     <title>@yield('title', 'TechWizi — Web, Software & IT Solutions')</title>
     <meta name="description" content="@yield('description', 'TechWizi delivers web development, custom software, mobile apps, CCTV & security and IT solutions. Explore our services and get in touch.')" />
     <meta name="theme-color" content="#f97316" />
@@ -86,8 +87,11 @@
 
     @include('partials.bottom-nav')
 
+    <x-chat-widget />
+
     <script src="{{ asset('assets/js/site-config.js') }}" defer></script>
     <script src="{{ asset('assets/js/main.js') }}" defer></script>
+    <script src="{{ asset('assets/js/chat.js') }}" defer></script>
     <script>
         document.getElementById('year').textContent = new Date().getFullYear();
     </script>

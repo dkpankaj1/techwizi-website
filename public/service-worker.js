@@ -35,6 +35,7 @@ var PRECACHE = [
     "./assets/css/main.css",
     "./assets/js/main.js",
     "./assets/js/site-config.js",
+    "./assets/js/chat.js",
     "./manifest.webmanifest",
     "./images/logo.dark.png",
     "./images/logo.light.png",

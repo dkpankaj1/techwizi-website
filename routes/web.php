@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AboutController;
+use App\Http\Controllers\ChatController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectController;
@@ -21,3 +22,6 @@ Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('pro
 Route::get('/testimonials', [TestimonialController::class, 'index'])->name('testimonials');
 
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
+
+Route::post('/chat', [ChatController::class, 'message'])->name('chat.message');
+Route::get('/chat/session/{sessionUuid}', [ChatController::class, 'history'])->name('chat.history');
